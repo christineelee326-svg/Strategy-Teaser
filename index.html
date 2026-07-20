@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategy Realization Diagnostic | MDL powered by Lee Praxis</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body class="antialiased bg-slate-50">
+
+    <header id="main-header" class="mb-12 relative z-50 shadow-sm print:hidden">
+        <div class="header-title-mbb">
+            <div class="flex items-center justify-center h-full">
+                <img src="Images/logo-icon-white.png" alt="Lee Praxis Consulting" class="h-7 sm:h-8 w-auto">
+                <div class="header-divider-mbb hidden md:block ml-5 mr-5"></div>
+                <h1 class="header-title-text-mbb hidden md:block">Lee Praxis Consulting</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl print:p-0 print:max-w-full">
+
+        <main>
+            <section id="intro-section" class="bg-white p-6 md:p-10 rounded-lg shadow-md mb-10 max-w-5xl mx-auto print:hidden">
+
+                <div class="flex flex-col items-center justify-center mb-10">
+                    <div class="flex flex-col items-end justify-center mb-12 gap-0">
+                        <img src="https://mdl-partners.com/wp-content/uploads/2026/02/mdl-logo-white.webp" alt="MDL Executive Network" class="h-16 md:h-20 w-auto" style="filter: brightness(0) opacity(0.9);" decoding="async">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[0.55rem] md:text-[0.6rem] uppercase tracking-[0.2em] text-gray-300 font-bold">Powered By</span>
+                            <img src="Images/logo-icon-blue.png" alt="Lee Praxis" class="h-6 md:h-7 w-auto opacity-70">
+                        </div>
+                    </div>
+                    <span class="text-3xl md:text-4xl text-center" style="color: var(--brand-primary); font-family: 'Montserrat', sans-serif; font-weight: 700;">
+                        Strategy Realization Diagnostic
+                    </span>
+                </div>
+
+                <div class="flex flex-col gap-0 mb-12">
+                    <div class="intro-box" style="margin-bottom: 0;">
+                        <i data-lucide="target" class="w-8 h-8 text-brand-accent flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h2 class="font-bold text-xl text-brand-primary mb-1">Purpose</h2>
+                            <p class="text-base text-gray-800">Built for senior leaders, this diagnostic assesses how effectively your strategy is defined, translated into action, funded, executed, measured, and adapted over time.</p>
+                        </div>
+                    </div>
+                    <div class="intro-box py-3" style="background-color: transparent; border-left: none; box-shadow: none; border-radius: 0 0 0.5rem 0.5rem;">
+                        <div class="w-full">
+                            <p class="text-xs italic text-center" style="color: var(--brand-primary);">Your responses are <strong style="color: var(--brand-accent);">confidential</strong> and used solely to generate your personalized Strategy Realization Report. No individual data is shared without your consent.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-gray-100">
+                    <p class="text-sm text-gray-500 mb-6 text-center flex items-center justify-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-brand-accent"></i>
+                        Please provide your demographic information below to proceed.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mb-6">
+                        <div>
+                            <label for="full-name" class="form-label font-semibold text-sm mb-1 block">Name<span class="text-red-500 ml-1">*</span></label>
+                            <input type="text" id="full-name" class="form-input" placeholder="e.g., Jane Doe">
+                        </div>
+                        <div>
+                            <label for="work-email" class="form-label font-semibold text-sm mb-1 block">Email<span class="text-red-500 ml-1">*</span></label>
+                            <input type="email" id="work-email" class="form-input" placeholder="e.g., jane@company.com">
+                        </div>
+                        <div>
+                            <label for="job-role" class="form-label font-semibold text-sm mb-1 block">Role<span class="text-red-500 ml-1">*</span></label>
+                            <select id="job-role" class="form-input bg-white">
+                                <option value="" disabled selected>Select your role...</option>
+                                <option value="Executive">Executive (C-Suite, Founder, President)</option>
+                                <option value="SVP / VP">SVP / VP</option>
+                                <option value="Director">Director / Senior Leader</option>
+                                <option value="Manager">Manager / Team Lead</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="company-name" class="form-label font-semibold text-sm mb-1 block">Company Name<span class="text-red-500 ml-1">*</span></label>
+                            <input type="text" id="company-name" class="form-input" placeholder="e.g., Acme Corp">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="intro-validation-message" class="validation-message hidden mt-4">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600 flex-shrink-0"></i>
+                        <span class="intro-validation-details">Please fill out all required fields to proceed.</span>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button id="start-button" class="btn btn-primary w-full sm:w-auto">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            <span id="start-button-text">Start Assessment</span>
+                        </button>
+                        <button id="resume-button" class="btn btn-secondary hidden w-full sm:w-auto">
+                            <i data-lucide="play" class="w-5 h-5"></i>
+                            <span>Resume Session</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="diagnostic-section" class="hidden max-w-4xl mx-auto relative print:hidden">
+
+                <div id="sticky-header-container" class="sticky top-0 z-50 bg-slate-50/95 backdrop-blur-sm pb-4 pt-2 border-b border-gray-200 shadow-sm mb-6 -mx-4 px-4 md:-mx-8 md:px-8">
+                     <div class="max-w-4xl mx-auto">
+                        <div class="flex justify-between items-center mb-2">
+                            <span id="part-indicator" class="text-lg font-bold text-brand-primary">Strategy Realization Diagnostic</span>
+                            <span id="overall-progress-text" class="text-sm font-bold text-brand-secondary">0% Complete</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                            <div id="progress-bar-inner" class="h-3 rounded-full transition-all duration-500 ease-out" style="width: 0%; background-color: #3462ae;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diagnostic-intro-text mt-4">
+                    <i data-lucide="info" class="w-6 h-6"></i>
+                    <p>Please rate your level of agreement with the following statements that reflect your organization's current state.</p>
+                </div>
+
+                <div id="questions-container"></div>
+
+                <div id="validation-message-area" class="validation-message hidden">
+                     <p class="font-semibold">Please complete all statements to continue.</p>
+                </div>
+
+                <div class="mt-8 mb-16 flex flex-wrap justify-center items-center gap-4">
+                   <button id="submit-part-button" class="btn btn-secondary text-lg px-8 py-3 shadow-md hover:shadow-lg transition-all">
+                        <span id="submit-button-text">Finish & View Report</span>
+                        <i data-lucide="arrow-right-circle" class="w-5 h-5"></i>
+                    </button>
+                    <button id="restart-in-progress-button" class="btn btn-muted">
+                         <i data-lucide="rotate-cw" class="w-5 h-5"></i>
+                         <span>Start Over</span>
+                    </button>
+                </div>
+            </section>
+
+            <section id="report-section" class="hidden max-w-6xl mx-auto">
+
+                <div class="hidden print:flex items-center justify-between border-b-2 border-brand-primary pb-6 mb-12">
+                    <div class="flex items-center">
+                        <img src="https://mdl-partners.com/wp-content/uploads/2026/02/mdl-logo-white.webp" alt="MDL Executive Network" class="h-8 w-auto" style="filter: brightness(0) opacity(0.9);" decoding="async">
+                        <span class="text-[0.65rem] uppercase tracking-[0.2em] text-gray-500 font-bold mx-4 mt-0.5">Powered By</span>
+                        <img src="Images/logo-icon-blue.png" alt="Lee Praxis" class="h-8 w-auto opacity-90">
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-1">Confidential Scorecard</div>
+                        <div class="text-lg font-bold text-brand-primary">Strategy Realization Diagnostic</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 md:p-10 rounded-lg shadow-md mb-10 border-t-4 border-brand-secondary print:shadow-none print:border-t-0 print:p-0 print:mb-12">
+                    <div class="mb-12 text-center print:text-left print:flex print:flex-col print:items-start">
+                        <h1 class="text-3xl md:text-4xl font-extrabold text-brand-primary mb-2 flex items-center justify-center gap-3 print:justify-start">
+                            <i data-lucide="activity" class="w-9 h-9 text-brand-accent print:hidden"></i>
+                            <span>Strategy Realization Report</span>
+                        </h1>
+                        <p class="text-lg text-gray-600 font-medium" id="report-user-info"></p>
+                    </div>
+
+                    <section id="thank-you-block" class="mb-12 print:hidden">
+                        <div class="bg-white p-7 rounded-lg border border-gray-100 shadow-sm" style="border-top: 4px solid var(--brand-secondary);">
+                            <div class="flex flex-col sm:flex-row items-center gap-6">
+                                <a href="https://calendly.com/christine-lee-leepraxisconsulting/30min" target="_blank" class="btn px-6 py-3 font-bold flex-shrink-0" style="background-color: #f2a900; border-color: #f2a900; color: #1e2456;">
+                                    <i data-lucide="calendar"></i>
+                                    <span>Schedule a Deep Dive</span>
+                                </a>
+                                <p class="text-gray-600 text-base leading-relaxed">
+                                    <strong class="text-brand-primary">Make it Actionable</strong> — You've taken the first step in assessing how well your strategy is being realized. Dive deeper into your key constraints to get results fast.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="mb-12 print:mb-12">
+                        <div class="p-6 rounded-lg border border-gray-200 shadow-inner break-inside-avoid print:p-5" style="background-color: #f4f7fa;">
+                            <span class="uppercase tracking-widest text-xs font-bold text-gray-500 mb-2 block">Your Scores</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 print:gap-4" id="dimension-scores-container"></div>
+                        </div>
+                    </section>
+
+                    <div id="archetype-card" class="bg-white p-6 rounded-lg border border-gray-200 break-inside-avoid mb-12 print:p-5">
+                        <span class="uppercase tracking-widest text-xs font-bold text-gray-500 mb-2 block">Primary Strategy Realization Profile</span>
+                        <h4 id="archetype-name" class="text-3xl font-bold text-brand-secondary mt-1 mb-3 leading-tight"></h4>
+                        <div class="w-12 h-1 bg-brand-accent mb-4 print:bg-brand-primary"></div>
+                        <p id="archetype-description" class="text-gray-700 leading-relaxed text-md font-medium"></p>
+                    </div>
+
+                    <section id="recommendations-section" class="mb-12 print:pt-6">
+                        <div id="constraint-card" class="archetype-card break-inside-avoid print:border-l-4" style="border-top: 1px solid var(--brand-grey-light); border-left: 4px solid #ef4444;">
+                            <span class="uppercase tracking-widest text-xs font-bold text-gray-500 mb-2 block">Priority Focus Areas</span>
+                            <h4 class="text-3xl font-bold text-brand-secondary mt-1 mb-3 leading-tight">Your Lowest-Scoring Dimensions</h4>
+                            <div class="w-12 h-1 bg-brand-accent mb-4 print:bg-brand-primary"></div>
+                            <p class="text-gray-700 mb-4">
+                                Based on the diagnostic, <span id="focus-dims-text" class="font-semibold"></span> are limiting your organization's strategy realization.
+                            </p>
+                            <div id="focus-areas-container"></div>
+                            <div class="flex justify-end mt-4 print:hidden">
+                                <a id="constraint-deep-dive-btn" href="https://calendly.com/christine-lee-leepraxisconsulting/30min" target="_blank" class="btn px-4 py-2 text-sm font-bold" style="background-color: #ef4444; border-color: #ef4444; color: #ffffff;">
+                                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                                    <span>Schedule a Deep Dive</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <div class="mt-12 text-center flex flex-wrap justify-center gap-4 mb-20 print:hidden">
+                     <button id="print-report-button" class="btn btn-muted">
+                        <i data-lucide="printer"></i>
+                        <span>Save as PDF</span>
+                    </button>
+                    <button id="restart-diagnostic-button" class="btn btn-muted">
+                        <i data-lucide="rotate-cw"></i>
+                        <span>Start Over</span>
+                    </button>
+                </div>
+
+            </section>
+        </main>
+
+        <footer class="mt-auto py-8 text-center text-sm text-gray-400 bg-white border-t border-gray-100 print:hidden">
+            &copy; 2026 MDL Executive Network & Lee Praxis Consulting
+        </footer>
+    </div>
+
+    <script>lucide.createIcons();</script>
+    <script src="JS/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+/* ---
+Stylesheet for Strategy Realization Diagnostic
+--- */
+
+/* --- 1. ROOT VARIABLES & PALETTE --- */
+:root {
+    --brand-primary: #1e2456;     /* Deep Navy */
+    --brand-secondary: #3462ae;   /* Bright Blue */
+    --brand-accent: #5c9fd6;      /* Sky Blue */
+
+    --brand-grey-light: #eef2f6;
+    --brand-grey-dark: #5b6f87;
+    --brand-background: #f8fafc;
+    --brand-white: #ffffff;
+
+    --brand-danger: #d93025;      /* Weak (1.0 - 1.99) */
+    --brand-danger-light: #fbeae9;
+    --brand-warning: #f2a900;     /* Inconsistent (2.0 - 2.99) */
+}
+
+/* --- 2. BASE STYLES --- */
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--brand-background);
+    color: var(--brand-primary);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+}
+
+h1, h3, .report-section-header, .thank-you-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--brand-primary);
+    letter-spacing: -0.01em;
+}
+
+h2, h4, h5, .btn, .dimension-title, .suggestions-header {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    color: var(--brand-primary);
+}
+
+p, .form-label, .dimension-interpretation, .report-note-text {
+    color: var(--brand-grey-dark);
+    line-height: 1.6;
+}
+
+/* --- 3. HEADER STYLING --- */
+.header-title-mbb {
+    background-color: var(--brand-primary);
+    width: 100%;
+    padding: 0 1.5rem;
+    height: 72px;
+    box-shadow: 0 2px 8px rgba(13, 27, 63, 0.07);
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 40;
+}
+
+.header-logo-mbb { height: 40px; width: auto; }
+
+.header-divider-mbb {
+    width: 1px; height: 32px; background-color: var(--brand-secondary);
+}
+
+.header-title-text-mbb {
+    color: var(--brand-white); font-family: 'Montserrat', sans-serif;
+    font-weight: 600; font-size: 1.15rem; letter-spacing: 0.01em;
+    line-height: 1.2; text-align: left;
+}
+
+@media (max-width: 640px) {
+    .header-title-mbb { height: 64px; padding: 0 1rem; }
+    .header-logo-mbb { height: 32px; }
+    .header-title-text-mbb { font-size: 0.95rem; }
+}
+
+/* --- 4. BUTTONS --- */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.75rem 1.5rem; border-radius: 0.375rem; font-weight: 600; font-size: 0.9rem;
+    transition: all 0.2s ease-in-out; border: 1px solid transparent; cursor: pointer;
+    text-decoration: none; box-shadow: 0 1px 2px rgba(13, 27, 63, 0.04);
+}
+
+.btn:active { transform: translateY(1px); box-shadow: 0 1px 1px rgba(13, 27, 63, 0.08); }
+
+.btn-primary { background-color: var(--brand-secondary); color: var(--brand-white); border-color: var(--brand-secondary); }
+.btn-primary:hover { background-color: #2a5199; box-shadow: 0 2px 8px rgba(52, 98, 174, 0.15); }
+
+.btn-secondary { background-color: var(--brand-primary); color: var(--brand-white); border-color: var(--brand-primary); }
+.btn-secondary:hover { background-color: #151a42; box-shadow: 0 2px 8px rgba(30, 36, 86, 0.15); }
+
+.btn-muted { background-color: var(--brand-white); color: var(--brand-grey-dark); border-color: var(--brand-grey-light); }
+.btn-muted:hover { background-color: var(--brand-grey-light); color: var(--brand-primary); }
+
+/* --- 5. FORMS & INPUTS --- */
+.form-label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.375rem; color: var(--brand-primary); }
+
+.form-input {
+    display: block; width: 100%; padding: 0.75rem 1rem; background-color: var(--brand-white);
+    border: 1px solid #cbd5e1; border-radius: 0.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-input:focus {
+    outline: 2px solid transparent; border-color: var(--brand-accent);
+    box-shadow: 0 0 0 3px rgba(92, 159, 214, 0.15);
+}
+.unanswered-form {
+    border-color: var(--brand-danger) !important;
+    box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15);
+}
+
+/* --- 6. INTRO & BOXES --- */
+.intro-box, .diagnostic-intro-text {
+    background-color: var(--brand-grey-light); border-left: 4px solid var(--brand-accent);
+    padding: 1.25rem 1.5rem; margin-bottom: 2rem; border-radius: 0.5rem;
+    display: flex; align-items: flex-start; gap: 1rem; box-shadow: 0 2px 4px rgba(13, 27, 63, 0.03);
+}
+
+.diagnostic-intro-text { margin-bottom: 0.5rem; background-color: transparent; border-left: none; box-shadow: none; border-radius: 0; }
+
+.intro-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 768px) { .intro-grid { grid-template-columns: 1fr 1fr; } }
+
+/* --- 7. DIAGNOSTIC PROGRESSIVE REVEAL --- */
+.dim-box-hidden { display: none; }
+
+.dim-box-revealed { display: block; animation: revealDimBox 0.4s ease both; }
+
+@keyframes revealDimBox {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 8. DIAGNOSTIC / LIKERT --- */
+.likert-intro {
+    text-align: center; padding: 0.75rem 1rem; margin-bottom: 1.5rem; background-color: var(--brand-white);
+    border-radius: 0.5rem; color: var(--brand-grey-dark); font-weight: 500; font-size: 0.9rem;
+    border: 1px solid var(--brand-grey-light);
+}
+
+.question-block {
+    border: 1px solid var(--brand-grey-light); border-radius: 0.5rem;
+    padding: 1.5rem 1.75rem; margin-bottom: 1.5rem; background-color: var(--brand-white);
+    box-shadow: 0 2px 6px rgba(13, 27, 63, 0.04); transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.statement-text { font-size: 1.125rem; line-height: 1.6; margin-bottom: 1.5rem; font-weight: 500; color: var(--brand-primary); }
+
+.likert-grid-container {
+    display: flex; width: 100%; border: 1px solid var(--brand-grey-light);
+    border-radius: 0.5rem; overflow: hidden; background-color: var(--brand-background);
+}
+
+.likert-option {
+    position: relative; text-align: center; flex: 1; border-right: 1px solid var(--brand-grey-light);
+    transition: background-color 0.2s ease; cursor: pointer;
+}
+.likert-option:last-child { border-right: none; }
+.likert-option:hover { background-color: var(--brand-grey-light); }
+.likert-option.selected { background-color: var(--brand-accent); }
+.likert-option.selected label { color: var(--brand-white); }
+
+.likert-option input {
+    position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 10; pointer-events: none;
+}
+
+.likert-option label {
+    display: block; width: 100%; padding: 0.875rem 0.25rem; font-size: 0.8rem;
+    font-weight: 600; color: var(--brand-grey-dark); pointer-events: none;
+}
+
+.likert-grid-container--long .likert-option label {
+    font-size: 0.7rem; padding: 0.75rem 0.2rem; font-weight: 500; line-height: 1.3;
+}
+
+/* --- 8. VALIDATION & PROGRESS --- */
+.validation-message {
+    padding: 0.875rem 1.25rem; margin-bottom: 1rem; font-size: 0.875rem; font-weight: 500; color: #a62117;
+    background-color: var(--brand-danger-light); border: 1px solid var(--brand-danger); border-radius: 0.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+}
+
+.unanswered {
+    border-color: var(--brand-danger) !important; box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15);
+    animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+#sticky-header-container { transition: all 0.3s ease; }
+
+/* --- 9. REPORT HEADERS --- */
+.report-section-header {
+    font-size: 1.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--brand-grey-light); display: flex; align-items: center; gap: 0.75rem;
+}
+.report-section-header i { color: var(--brand-accent); }
+/* --- 10. ARCHETYPE / MATURITY CARD --- */
+.archetype-card {
+    background-color: var(--brand-white); padding: 1.75rem; border-radius: 0.5rem;
+    box-shadow: 0 2px 6px rgba(13, 27, 63, 0.04); border: 1px solid var(--brand-grey-light);
+    border-top: 4px solid var(--brand-secondary); transition: transform 0.3s ease;
+}
+
+
+/* --- 11. PRINT STYLES --- */
+@media print {
+    /* Set page margins and typography */
+    @page {
+        size: auto;
+        margin: 0.6in;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+    }
+
+    /* Force exact color reproduction in all browsers for colored badges/blocks */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Clean up borders and shadows for the print canvas */
+    #report-section {
+        box-shadow: none !important;
+        border: none !important;
+        background: transparent !important;
+    }
+
+    .report-section-header {
+        border-bottom: 1px solid #1e2456 !important;
+        color: #1e2456 !important;
+    }
+
+    /* Explicitly prevent awkward breaks inside critical components */
+    .break-inside-avoid {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+}
