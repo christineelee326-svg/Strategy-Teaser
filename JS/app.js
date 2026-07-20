@@ -17,32 +17,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     // Dimension codes match the source diagnostic: SS, TR, IN, PO, OU, AG
     const masterQuestions = [
-        { dimension: "SS", statement: "Our strategy clearly defines where we will compete and how we will win." },
-        { dimension: "SS", statement: "Leadership makes explicit tradeoffs about where not to invest and what we will not pursue." },
+        { dimension: "SS", statement: "Our strategy clearly defines where we will compete and how we will win.",
+          scaleLabels: ["No clear strategy", "Broad aspirations only", "Defined but not specific", "Clear where and how we win", "Clear and differentiated"] },
+        { dimension: "SS", statement: "Leadership makes explicit tradeoffs about where not to invest and what we will not pursue.",
+          scaleLabels: ["We rarely say no", "Discussed, rarely acted on", "Some tradeoffs, inconsistent", "Tradeoffs made regularly", "Clear on what we won't do"] },
 
-        { dimension: "TR", statement: "I clearly understand the organization's top strategic priorities and how they will drive growth." },
-        { dimension: "TR", statement: "Our strategy guides the decisions made across the organization (hiring, product, partnerships, etc.)." },
+        { dimension: "TR", statement: "I clearly understand the organization's top strategic priorities and how they will drive growth.",
+          scaleLabels: ["Can't name our priorities", "Know some, not the why", "Understood, growth link unclear", "Clear on priorities and why", "Crystal clear to everyone"] },
+        { dimension: "TR", statement: "Our strategy guides the decisions made across the organization (hiring, product, partnerships, etc.).",
+          scaleLabels: ["Rarely guides decisions", "Only at the top", "Guides some areas", "Guides most decisions", "Default lens everywhere"] },
 
-        { dimension: "IN", statement: "Funding decisions clearly align to strategic priorities." },
-        { dimension: "IN", statement: "Leaders consistently reinforce strategic priorities by declining opportunities that do not align." },
+        { dimension: "IN", statement: "Funding decisions clearly align to strategic priorities.",
+          scaleLabels: ["Driven by politics or history", "Legacy budgets dominate", "Part priorities, part inertia", "Clearly follows priorities", "Actively reallocated to priorities"] },
+        { dimension: "IN", statement: "Leaders consistently reinforce strategic priorities by declining opportunities that do not align.",
+          scaleLabels: ["We rarely decline anything", "Rarely decline off-strategy", "Decline sometimes", "Routinely decline off-strategy", "Saying no is a discipline"] },
 
-        { dimension: "PO", statement: "The number of strategic initiatives underway is realistic given our capacity to deliver." },
-        { dimension: "PO", statement: "Accountability for outcomes is clearly defined." },
+        { dimension: "PO", statement: "The number of strategic initiatives underway is realistic given our capacity to deliver.",
+          scaleLabels: ["Far too many initiatives", "Overloaded, initiatives stall", "Stretched but manageable", "Matched to capacity", "Deliberately sized to capacity"] },
+        { dimension: "PO", statement: "Accountability for outcomes is clearly defined.",
+          scaleLabels: ["No clear owners", "Ownership is ambiguous", "Owners exist, inconsistent", "Clear owner per initiative", "Ownership explicit and upheld"] },
 
-        { dimension: "OU", statement: "Success metrics are defined before initiatives begin." },
-        { dimension: "OU", statement: "Leaders have confidence in the organization's ability to deliver results." },
+        { dimension: "OU", statement: "Success metrics are defined before initiatives begin.",
+          scaleLabels: ["No success metrics", "Metrics set too late", "Sometimes set upfront", "Usually set before start", "Always defined upfront"] },
+        { dimension: "OU", statement: "Leaders have confidence in the organization's ability to deliver results.",
+          scaleLabels: ["Delivery unpredictable", "Depends on a few people", "Hit or miss", "Generally confident", "Consistently delivers"] },
 
-        { dimension: "AG", statement: "There is a clear cadence for reviewing outcomes and adjusting strategy and resources accordingly." },
-        { dimension: "AG", statement: "Strategy evolves regularly in response to what we learn, market trends and competitive shifts." }
+        { dimension: "AG", statement: "There is a clear cadence for reviewing outcomes and adjusting strategy and resources accordingly.",
+          scaleLabels: ["No regular reviews", "Only when problems arise", "Review but rarely act", "Regular reviews adjust course", "Continuous review and reallocation"] },
+        { dimension: "AG", statement: "Strategy evolves regularly in response to what we learn, market trends and competitive shifts.",
+          scaleLabels: ["Strategy rarely changes", "Changes only in crisis", "Adjusts slowly", "Evolves as we learn", "Continuously adapts"] }
     ];
-
-    const scaleLabels = {
-        1: 'Strongly Disagree',
-        2: 'Disagree',
-        3: 'Neutral',
-        4: 'Agree',
-        5: 'Strongly Agree'
-    };
 
     const TOTAL_QUESTIONS = masterQuestions.length;
 
@@ -54,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reportContent = {
         dimensions: {
             SS: {
-                title: "Strategy Strength", desc: "Clarity of where you compete and how you win.",
+                title: "Strategic Strength", desc: "Clarity of where you compete and how you win.",
                 benchmark: "Ask executives whether their company's offerings are differentiated and about 80% will say yes. Ask their customers the same question and only about 10% agree.",
                 benchmarkSource: "Bain & Company — Living Differentiation"
             },
@@ -70,13 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             PO: {
                 title: "Portfolio/Initiatives", desc: "Capacity and accountability for delivering strategic initiatives.",
-                benchmark: "Only one in every two leaders rate their organization's implementation as being equal to its strategy.",
-                benchmarkSource: "Bridges Business Consultancy — 2016 Strategy Implementation Survey"
+                benchmark: "84% of organizations struggle to align their portfolios to strategy.",
+                benchmarkSource: "Gartner — Strategic Portfolio Management Research"
             },
             OU: {
                 title: "Outcomes", desc: "Discipline in defining, tracking, and learning from strategic results.",
-                benchmark: "Just one in two organizations feel they have an effective measurement system in place for tracking implementation.",
-                benchmarkSource: "Bridges Business Consultancy — 2016 Strategy Implementation Survey"
+                benchmark: "88% of executives struggle to capture value from their technology investments — meaning they can't measure or realize the outcomes they expected.",
+                benchmarkSource: "PwC Pulse Survey, August 2023"
             },
             AG: {
                 title: "Agility", desc: "Speed and consistency of adapting strategy as conditions change.",
@@ -123,186 +127,228 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         },
 
-        // Score-level recommendations, keyed by dimension code then level.
-        // Levels split the 1-5 scale into four equal bands: Weak <2, Inconsistent <3, Functional <4, Strong >=4.
+        // Score-level recommendations, keyed by dimension code then Score Level (1-5).
+        // Level is the respondent's dimension score rounded to the nearest whole number (see getLevel).
         recommendations: {
             SS: {
-                Weak: {
+                1: {
                     likelySituation: "Your strategy may not clearly define where you will win or how you will differentiate. Teams may struggle to understand what truly matters.",
                     actions: [
                         "Convene the executive leadership team to define 3–5 measurable enterprise outcomes that anchor the strategy",
                         "Facilitate a leadership working session to define explicit tradeoffs on what the organization will not pursue"
                     ]
                 },
-                Inconsistent: {
+                2: {
                     likelySituation: "Your strategy exists but priorities may compete and your differentiation may not be consistently understood across the organization.",
                     actions: [
                         "Use the enterprise strategy or planning process to refine strategic priorities so each has measurable outcomes",
                         "Leverage the strategy team to run a leadership workshop clarifying your value proposition versus competitors"
                     ]
                 },
-                Functional: {
+                3: {
                     likelySituation: "Your strategy is generally clear, but operational decisions do not always reinforce it consistently.",
                     actions: [
                         "Require hiring, investment, and partnership proposals to explicitly reference strategic priorities",
                         "Add a strategy review segment to leadership planning and quarterly business review meetings"
                     ]
                 },
-                Strong: {
+                4: {
                     likelySituation: "Your strategy is clear and differentiated. The opportunity is to ensure it continues to evolve as markets and conditions change.",
                     actions: [
                         "Conduct an annual strategy refresh session to reassess market assumptions and competitive positioning",
                         "Reinforce strategy through consistent leadership messaging and internal communications"
                     ]
+                },
+                5: {
+                    likelySituation: "Your strategy is sharp, differentiated, and widely understood — a genuine source of competitive advantage.",
+                    actions: [
+                        "Codify the strategy narrative and use it to onboard leaders and pressure-test every major decision",
+                        "Continuously scan for disruptors and refresh where-to-play / how-to-win before the market forces it"
+                    ]
                 }
             },
             TR: {
-                Weak: {
+                1: {
                     likelySituation: "Teams may not clearly understand how the strategy connects to their daily work or priorities.",
                     actions: [
                         "Work with business leaders to cascade strategy into team-level goals tied to enterprise outcomes",
                         "Facilitate leadership alignment sessions where leaders interpret strategy for their teams"
                     ]
                 },
-                Inconsistent: {
+                2: {
                     likelySituation: "Some teams translate strategy into action effectively, but this happens unevenly across the organization.",
                     actions: [
                         "Introduce a standard goal-setting framework (e.g., OKRs) that links team objectives to strategic priorities",
                         "Develop simple strategy maps or visual frameworks that show how work supports enterprise outcomes"
                     ]
                 },
-                Functional: {
+                3: {
                     likelySituation: "Strategy is generally understood, but it is not always used to guide everyday decisions.",
                     actions: [
                         "Require leaders to communicate how team priorities connect to strategy during planning and review cycles",
                         "Publicize case examples of teams delivering strategic outcomes in leadership forums"
                     ]
                 },
-                Strong: {
+                4: {
                     likelySituation: "Strategy is consistently translated into operational priorities across teams.",
                     actions: [
                         "Continue reinforcing alignment through quarterly planning and review discussions",
                         "Encourage leaders to propose new initiatives that directly advance strategic priorities"
                     ]
+                },
+                5: {
+                    likelySituation: "Strategy is understood and acted on at every level; line-of-sight from enterprise goals to daily work is clear.",
+                    actions: [
+                        "Make strategic line-of-sight a standard in every team's planning and performance conversations",
+                        "Empower frontline teams to make strategy-aligned decisions without escalation"
+                    ]
                 }
             },
             IN: {
-                Weak: {
+                1: {
                     likelySituation: "Resources and funding decisions may not consistently reflect your strategic priorities.",
                     actions: [
                         "Conduct a rapid executive portfolio review of current initiatives against strategic priorities",
                         "Redirect funding toward the highest strategic priorities during the next budget cycle"
                     ]
                 },
-                Inconsistent: {
+                2: {
                     likelySituation: "Some investments align with strategy, but tradeoffs and prioritization may not always be clear.",
                     actions: [
                         "Introduce a structured investment prioritization process led by finance and strategy",
                         "Publish transparent investment criteria and resource allocation decisions"
                     ]
                 },
-                Functional: {
+                3: {
                     likelySituation: "Investments generally support strategy, but future capabilities may not yet be fully funded.",
                     actions: [
                         "Ask strategy and finance teams to identify capability gaps needed for future strategy",
                         "Review investment plans to ensure balance between short-term performance and long-term growth"
                     ]
                 },
-                Strong: {
+                4: {
                     likelySituation: "Investments are aligned with strategy. The focus now is maintaining discipline as priorities evolve.",
                     actions: [
                         "Hold semiannual portfolio alignment reviews to confirm investments still support strategy",
                         "Ensure investment plans include capabilities required for future strategic growth"
                     ]
+                },
+                5: {
+                    likelySituation: "Capital and resources flow dynamically to strategic priorities and are reallocated as priorities shift.",
+                    actions: [
+                        "Institutionalize continuous reallocation and zero-based reviews to keep funding on-strategy",
+                        "Reserve deliberate capacity to fund emerging bets and future capabilities"
+                    ]
                 }
             },
             PO: {
-                Weak: {
+                1: {
                     likelySituation: "Strategic initiatives may lack clear ownership, coordination, or structure to deliver results.",
                     actions: [
                         "Assign named executive sponsors and initiative owners with defined success metrics",
                         "Reduce initiative volume through a leadership prioritization exercise to match execution capacity"
                     ]
                 },
-                Inconsistent: {
+                2: {
                     likelySituation: "Initiatives move forward, but collaboration and delivery reliability may vary across teams.",
                     actions: [
                         "Implement initiative tracking dashboards that highlight dependencies and delivery risks",
                         "Establish cross-functional working groups for major strategic initiatives"
                     ]
                 },
-                Functional: {
+                3: {
                     likelySituation: "Initiatives are generally delivered successfully, though speed and coordination could improve.",
                     actions: [
                         "Streamline decision-making authority for initiative teams to accelerate delivery",
                         "Schedule coordination forums across teams working on shared strategic priorities"
                     ]
                 },
-                Strong: {
+                4: {
                     likelySituation: "Execution discipline is strong. The opportunity is ensuring innovation and adaptability continue.",
                     actions: [
                         "Encourage initiative teams to pilot new approaches and test improvements",
                         "Conduct an annual initiative portfolio review to identify opportunities for innovation"
                     ]
+                },
+                5: {
+                    likelySituation: "Execution is disciplined and the portfolio is sized to capacity, with clear ownership and reliable delivery.",
+                    actions: [
+                        "Protect delivery capacity from creep by maintaining a disciplined stop/start cadence",
+                        "Institutionalize a lightweight innovation pipeline alongside core execution"
+                    ]
                 }
             },
             OU: {
-                Weak: {
+                1: {
                     likelySituation: "Strategic outcomes or value realization may not be consistently measured or tracked.",
                     actions: [
                         "Define success metrics for each strategic initiative before launch",
                         "Build leadership dashboards linking initiatives to strategic outcomes"
                     ]
                 },
-                Inconsistent: {
+                2: {
                     likelySituation: "Outcomes are measured in some areas, but insights may not consistently inform decisions.",
                     actions: [
                         "Share outcome performance data in leadership reviews to improve transparency",
                         "Use quarterly outcome reviews to redirect or stop underperforming initiatives"
                     ]
                 },
-                Functional: {
+                3: {
                     likelySituation: "Performance outcomes are tracked, but opportunities exist to extract deeper learning.",
                     actions: [
                         "Use performance insights to refine initiatives and inform investment decisions",
                         "Require leaders to reference outcome data when making strategic decisions"
                     ]
                 },
-                Strong: {
+                4: {
                     likelySituation: "Your organization measures results well. The next opportunity is using those insights to drive new value.",
                     actions: [
                         "Identify new opportunities based on performance insights",
                         "Continue refining metrics that measure long-term value creation"
                     ]
+                },
+                5: {
+                    likelySituation: "Outcomes are measured rigorously and insights consistently drive bolder, well-founded decisions.",
+                    actions: [
+                        "Use the track record to inform more ambitious, evidence-based strategic bets",
+                        "Tie long-term value-creation metrics into executive and board reporting"
+                    ]
                 }
             },
             AG: {
-                Weak: {
+                1: {
                     likelySituation: "Your organization may struggle to adapt strategy in response to new learning or market changes, which can create gaps versus competitors or customer expectations.",
                     actions: [
                         "Introduce quarterly strategy and performance reviews to adjust strategy based on results",
                         "Encourage teams to test strategic assumptions through small pilot experiments"
                     ]
                 },
-                Inconsistent: {
+                2: {
                     likelySituation: "Adaptation occurs occasionally but learning is not yet systematic across the organization.",
                     actions: [
                         "Establish a process for capturing and sharing lessons learned across teams",
                         "Ask leadership teams to review emerging market signals during strategy reviews"
                     ]
                 },
-                Functional: {
+                3: {
                     likelySituation: "Your organization adapts periodically and remains competitive, though the speed of learning could increase.",
                     actions: [
                         "Launch structured experimentation programs tied to strategic priorities",
                         "Review strategic assumptions during annual and mid-year planning cycles"
                     ]
                 },
-                Strong: {
+                4: {
                     likelySituation: "Your organization adapts proactively and effectively. The focus now is sustaining learning discipline.",
                     actions: [
                         "Encourage leaders to expand experimentation aligned with strategic priorities",
                         "Schedule periodic reviews of strategy against market and competitive trends"
+                    ]
+                },
+                5: {
+                    likelySituation: "Your organization senses and adapts continuously; learning is a systematic, cultural advantage.",
+                    actions: [
+                        "Guard against complacency and complexity as you scale; keep feedback loops fast",
+                        "Share adaptive practices across the enterprise to institutionalize the capability"
                     ]
                 }
             }
@@ -344,14 +390,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. CORE LOGIC & ALGORITHMS
     // ==========================================
 
-    // Splits the 1-5 scale into four equal bands to match the source
-    // diagnostic's four recommendation levels (Weak / Inconsistent / Functional / Strong).
-    const getLevel = (score) => {
-        if (score < 2) return "Weak";
-        if (score < 3) return "Inconsistent";
-        if (score < 4) return "Functional";
-        return "Strong";
-    };
+    // Rounds a dimension's average score to the nearest whole Score Level (1-5)
+    // to match the source diagnostic's five recommendation levels.
+    const getLevel = (score) => Math.min(5, Math.max(1, Math.round(score)));
 
     const calculateScores = () => {
         const dimScores = {};
@@ -406,10 +447,18 @@ document.addEventListener('DOMContentLoaded', () => {
         return ranked.slice(0, 2);
     };
 
-    const getColorClass = (level) => {
-        if (level === 'Strong')       return 'text-green-600 bg-green-50 border-green-200';
-        if (level === 'Functional')   return 'text-blue-600 bg-blue-50 border-blue-200';
-        if (level === 'Inconsistent') return 'text-yellow-600 bg-yellow-50 border-yellow-200';
+    // Red/Amber/Green coding split into equal thirds of the 1-5 scale:
+    // red 1 - 2.33, amber 2.33 - 3.67, green 3.67 - 5.
+    const getRAGColor = (score) => {
+        if (score >= 1 + (8 / 3)) return 'green';
+        if (score >= 1 + (4 / 3)) return 'amber';
+        return 'red';
+    };
+
+    const getColorClass = (score) => {
+        const color = getRAGColor(score);
+        if (color === 'green') return 'text-green-600 bg-green-50 border-green-200';
+        if (color === 'amber') return 'text-amber-600 bg-amber-50 border-amber-200';
         return 'text-red-600 bg-red-50 border-red-200';
     };
 
@@ -526,11 +575,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 block.id = `q-block-${q.index}`;
                 block.innerHTML = `
                     <p class="statement-text">${q.statement}</p>
-                    <div class="likert-grid-container">
+                    <div class="likert-grid-container likert-grid-container--long">
                         ${[1,2,3,4,5].map(val => `
                             <div class="likert-option" data-value="${val}" data-qindex="${q.index}">
                                 <input type="radio" name="q${q.index}" value="${val}">
-                                <label>${scaleLabels[val]}</label>
+                                <label>${q.scaleLabels[val - 1]}</label>
                             </div>
                         `).join('')}
                     </div>
@@ -662,13 +711,13 @@ document.addEventListener('DOMContentLoaded', () => {
         allDimKeys.forEach(dimKey => {
             const score = dimScores[dimKey];
             const level = getLevel(score);
-            const styleClasses = getColorClass(level);
+            const styleClasses = getColorClass(score);
             const dim = reportContent.dimensions[dimKey];
             DOMElements.dimensionScoresContainer.innerHTML += `
                 <div class="flex flex-col items-center p-5 border rounded-lg bg-white shadow-sm print:shadow-none print:border-gray-300">
                     <span class="font-bold text-brand-primary mb-2 text-center">${dim.title}</span>
                     <div class="text-3xl font-extrabold mb-1 ${styleClasses.split(' ')[0]}">${score.toFixed(1)}</div>
-                    <span class="text-xs uppercase tracking-wide font-bold px-2 py-1 rounded-full ${styleClasses}">${level}</span>
+                    <span class="text-xs uppercase tracking-wide font-bold px-2 py-1 rounded-full ${styleClasses}">Level ${level}</span>
                     <p class="text-xs text-gray-500 text-center mt-3 leading-relaxed">${dim.desc}</p>
                 </div>
             `;
@@ -677,11 +726,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // 3. Render Priority Focus Areas & Immediate Actions
         DOMElements.focusDimsText.textContent = focusAreas.map(f => f.title).join(' and ');
 
-        const worstLevel = focusAreas[0].level;
-        const accentColor = worstLevel === 'Strong' ? 'green' : worstLevel === 'Functional' ? 'blue' : worstLevel === 'Inconsistent' ? 'yellow' : 'red';
+        const accentColor = getRAGColor(focusAreas[0].score);
 
         const constraintCard = document.getElementById('constraint-card');
-        const borderColorMap = { red: '#ef4444', yellow: '#eab308', blue: '#3462ae', green: '#22c55e' };
+        const borderColorMap = { red: '#ef4444', amber: '#f59e0b', green: '#22c55e' };
         if (constraintCard) {
             constraintCard.style.borderLeftColor = borderColorMap[accentColor];
         }
@@ -689,36 +737,41 @@ document.addEventListener('DOMContentLoaded', () => {
         if (deepDiveBtn) {
             deepDiveBtn.style.backgroundColor = borderColorMap[accentColor];
             deepDiveBtn.style.borderColor = borderColorMap[accentColor];
-            deepDiveBtn.style.color = (accentColor === 'yellow') ? '#1e2456' : '#ffffff';
+            deepDiveBtn.style.color = (accentColor === 'amber') ? '#1e2456' : '#ffffff';
         }
 
-        const focusAreasHTML = focusAreas.map(f => {
-            const bandClass = getColorClass(f.level);
-            const rec = reportContent.recommendations[f.key][f.level];
-            const actionsHTML = rec.actions.map(act => `
-                <li class="flex items-start gap-2">
-                    <input type="checkbox" class="w-4 h-4 mt-0.5 flex-shrink-0 pointer-events-none rounded">
-                    <span class="text-sm text-gray-800">${act}</span>
-                </li>
-            `).join('');
+        const ragLabel = { red: 'LOW', amber: 'MODERATE', green: 'HIGH' };
+        const ragTextClass = { red: 'text-red-600', amber: 'text-amber-600', green: 'text-green-600' };
 
+        const capabilityPillsHTML = focusAreas.map(f => {
+            const color = getRAGColor(f.score);
             return `
-                <div class="mb-8">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="text-base font-bold text-brand-primary">${f.title}</span>
-                        <span class="inline-flex items-center gap-1.5 font-bold ${bandClass.split(' ')[0]}">${f.score.toFixed(1)}</span>
-                        <span class="uppercase tracking-wider font-bold px-2 py-0.5 rounded-full text-[0.65rem] ${bandClass}">${f.level}</span>
-                    </div>
-                    <p class="text-sm text-gray-600 italic mb-3">${rec.likelySituation}</p>
-                    <h5 class="text-xs uppercase font-bold text-gray-400 tracking-widest mb-2">Immediate Actions</h5>
-                    <ul class="space-y-2">
-                        ${actionsHTML}
-                    </ul>
+                <div class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full bg-white">
+                    <span class="text-sm font-semibold text-gray-700">${f.title}</span>
+                    <span class="text-sm font-bold ${ragTextClass[color]}">${f.score.toFixed(1)}</span>
+                    <span class="text-[0.65rem] uppercase tracking-wider font-bold ${ragTextClass[color]}">${ragLabel[color]}</span>
                 </div>
             `;
         }).join('');
 
-        DOMElements.focusAreasContainer.innerHTML = focusAreasHTML;
+        const combinedActions = focusAreas.flatMap(f => reportContent.recommendations[f.key][f.level].actions);
+        const actionsHTML = combinedActions.map(act => `
+            <li class="flex items-start gap-2">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 flex-shrink-0 pointer-events-none rounded">
+                <span class="text-sm text-gray-800">${act}</span>
+            </li>
+        `).join('');
+
+        DOMElements.focusAreasContainer.innerHTML = `
+            <div class="mb-6">
+                <h5 class="text-xs uppercase font-bold text-gray-400 tracking-widest mb-3">Driving Capabilities</h5>
+                <div class="flex flex-wrap gap-3">${capabilityPillsHTML}</div>
+            </div>
+            <div>
+                <h5 class="text-xs uppercase font-bold text-gray-400 tracking-widest mb-2">Immediate Actions</h5>
+                <ul class="space-y-2">${actionsHTML}</ul>
+            </div>
+        `;
 
         lucide.createIcons();
     };
