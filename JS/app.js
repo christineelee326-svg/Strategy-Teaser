@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const STORAGE_KEY = 'strategyRealizationDiagnosticState';
 
     // --> PASTE YOUR NEW GOOGLE APPS SCRIPT URL HERE <--
-    const GAS_WEBAPP_URL = '';
+    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyjpApFxvG_NhInKhTA4ANM-zoOJoZUu55BhCCLIVcCswdOTuA-JsfFNufMNcghrWbH/exec';
 
     let appState = 'intro';
     let userAnswers = [];
